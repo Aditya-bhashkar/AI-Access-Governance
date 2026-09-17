@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { ThemeProvider, CssBaseline } from "@mui/material";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { ThemeProvider, CssBaseline } from '@mui/material'
+
 import theme from './styles/theme'
 import { AuthProvider } from './context/AuthContext'
 import { RecordsProvider } from './context/RecordsContext'
@@ -8,7 +8,7 @@ import { ProtectedRoute, PublicRoute } from './routes'
 
 import DashboardLayout from './layouts/DashboardLayout'
 import Login from './pages/Login'
-import Dashboard from './pages/Dashboard/index'
+import Dashboard from './pages/Dashboard'
 import Records from './pages/Dashboard/Records'
 import AddRecord from './pages/AddRecord'
 import EditRecord from './pages/EditRecord'
@@ -17,8 +17,6 @@ import NotFound from './pages/NotFound'
 
 export default function App() {
   return (
-  <>
-
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <AuthProvider>
@@ -59,6 +57,5 @@ export default function App() {
         </RecordsProvider>
       </AuthProvider>
     </ThemeProvider>
-    </>
   )
 }

@@ -1,7 +1,7 @@
 import { Box, Button, CircularProgress, Card, CardContent } from '@mui/material'
 import SaveIcon from '@mui/icons-material/Save'
 import { useForm } from 'react-hook-form'
-import { RHFTextField, RHFSelect, RHFDate, SectionLabel, FormGrid } from './index'
+import { RHFTextField, RHFSelect, RHFAutocomplete, RHFDate, SectionLabel, FormGrid } from './index'
 import { VENDOR_OPTIONS, BUSINESS_UNITS, IT_SPOKES, BUSINESS_SPOKES } from '../../constants'
 
 const DEFAULTS = {
@@ -44,21 +44,21 @@ export default function RecordForm({ defaultValues = DEFAULTS, onSubmit, loading
 
           <SectionLabel>Organisation</SectionLabel>
           <FormGrid>
-            <RHFSelect
+            <RHFAutocomplete
               name="businessUnit"
               control={control}
               label="Business Unit *"
               options={BUSINESS_UNITS}
               rules={{ required: 'Business unit is required.' }}
             />
-            <RHFSelect
+            <RHFAutocomplete
               name="itSpoke"
               control={control}
               label="IT Spoke *"
               options={IT_SPOKES}
               rules={{ required: 'IT Spoke is required.' }}
             />
-            <RHFSelect
+            <RHFAutocomplete
               name="businessSpoke"
               control={control}
               label="Business Spoke *"
